@@ -1,0 +1,199 @@
+<view class="page-wrap">
+
+  <!-- Status Bar Spacer -->
+  <view style="height: {{statusBarHeight}}px; background-color: #f5f0e8;"></view>
+
+  <!-- ═══ HEADER ═══ -->
+  <view class="header" id="appHeader">
+    <view class="header-inner">
+      <view class="header-left">
+        <view class="title-row">
+          <text class="app-title">{{appName}}</text>
+        </view>
+        <text class="app-subtitle">日历视图</text>
+      </view>
+
+      <view class="header-nav">
+        <navigator url="/pages/diary/diary" open-type="switchTab" hover-class="none">
+          <view class="nav-btn">
+            <text class="nav-ico">📖</text>
+          </view>
+        </navigator>
+        <navigator url="/pages/calendar/calendar" open-type="switchTab" hover-class="none">
+          <view class="nav-btn nav-active">
+            <text class="nav-ico">📅</text>
+          </view>
+        </navigator>
+        <navigator url="/pages/subscriptions/subscriptions" open-type="switchTab" hover-class="none">
+          <view class="nav-btn">
+            <text class="nav-ico">🔔</text>
+          </view>
+        </navigator>
+      </view>
+    </view>
+    <view class="header-divider"></view>
+  </view>
+
+  <!-- ═══ SCROLL CONTENT ═══ -->
+  <scroll-view
+    scroll-y
+    class="content-scroll"
+    style="height: {{contentHeight}}px"
+    enhanced="{{true}}"
+    show-scrollbar="{{false}}"
+  >
+
+    <!-- ══════════════════════════════════
+         CALENDAR / STATS VIEW
+    ══════════════════════════════════ -->
+    <view class="view-calendar">
+
+      <!-- Stats Card -->
+      <view class="stats-card">
+        <view class="stats-head">
+          <text class="stats-title">情绪统计</text>
+          <text class="stats-period">近30天情绪变化</text>
+        </view>
+
+        <!-- Bar Chart -->
+        <view class="bar-chart">
+          <view wx:for="{{moodStats}}" wx:key="level" class="bar-item">
+            <view class="bar-track">
+              <view class="bar-fill" style="height: {{item.heightPct}}%; background-color: {{item.color}};"></view>
+            </view>
+            <text class="bar-emoji">{{item.icon}}</text>
+            <text class="bar-lbl">{{item.label}}</text>
+            <text class="bar-cnt">{{item.count}}</text>
+          </view>
+        </view>
+
+        <!-- Primary mood summary -->
+        <view class="primary-mood-box">
+          <text class="primary-mood-text">近30天主要情绪：</text>
+          <text class="primary-mood-val">{{statsPrimaryLabel}}</text>
+        </view>
+
+        <!-- Stat tiles -->
+        <view class="stat-tiles">
+          <view class="stat-tile">
+            <view class="tile-top">
+              <text class="tile-ico">📝</text>
+              <text class="tile-num">{{statsTotal}}</text>
+            </view>
+            <text class="tile-lbl">总日记数</text>
+          </view>
+          <view class="stat-tile">
+            <view class="tile-top">
+              <text class="tile-ico">📅</text>
+              <text class="tile-num">{{statsMonthly}}</text>
+            </view>
+            <text class="tile-lbl">本月记录</text>
+          </view>
+          <view class="stat-tile">
+            <view class="tile-top">
+              <text class="tile-ico">👥</text>
+              <text class="tile-num">{{statsTargets}}</text>
+            </view>
+            <text class="tile-lbl">惹你生气的人</text>
+          </view>
+          <view class="stat-tile">
+            <view class="tile-top">
+              <text class="tile-ico">⚡</text>
+              <text class="tile-num tile-avg">{{statsAvgLabel}}</text>
+            </view>
+            <text class="tile-lbl">平均生气程度</text>
+          </view>
+        </view>
+
+        <text class="quote-txt">{{quote}}</text>
+      </view>
+
+      <!-- Calendar Card -->
+      <view class="cal-card">
+        <view class="cal-head">
+          <view class="cal-month-row">
+            <view class="cal-month-ico">📅</view>
+            <text class="cal-month-lbl">{{calendarMonthLabel}}</text>
+          </view>
+          <view class="cal-nav-row">
+            <text class="cal-nav-btn" bindtap="prevMonth">←</text>
+            <text class="cal-nav-btn" bindtap="nextMonth">→</text>
+          </view>
+        </view>
+
+        <!-- Weekday headers -->
+        <view class="cal-weekdays">
+          <text class="wday">日</text>
+          <text class="wday">一</text>
+          <text class="wday">二</text>
+          <text class="wday">三</text>
+          <text class="wday">四</text>
+          <text class="wday">五</text>
+          <text class="wday">六</text>
+        </view>
+
+        <!-- Day cells -->
+        <view class="cal-grid">
+          <view
+            wx:for="{{calendarDays}}"
+            wx:key="key"
+            class="cal-cell {{item.empty ? 'cal-empty' : ''}} {{item.isSelected ? 'cal-selected' : ''}} {{item.isToday && !item.isSelected ? 'cal-today' : ''}}"
+            bindtap="selectDate"
+            data-date="{{item.dateStr}}"
+          >
+            <text wx:if="{{!item.empty}}" class="cal-dnum {{item.isSelected ? 'cal-dnum-sel' : ''}}">{{item.d}}</text>
+            <view wx:if="{{item.hasGrudges}}" class="cal-dots">
+              <view class="cal-dot-row">
+                <text class="cal-dot-ico">📝</text>
+                <text class="cal-dot-num">{{item.grudgeCount}}</text>
+              </view>
+              <view class="cal-dot-row">
+                <text class="cal-dot-ico">🔥</text>
+                <text class="cal-dot-num cal-dot-red">{{item.moodCount}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- Selected day's grudges -->
+      <view class="day-records">
+        <text class="day-records-title">{{selectedDate}} 的记仇记录</text>
+
+        <view wx:if="{{selectedGrudges.length === 0}}" class="day-empty">
+          <text class="day-empty-txt">这一天风平浪静，没有记仇记录</text>
+        </view>
+
+        <view wx:else>
+          <view wx:for="{{selectedGrudges}}" wx:key="id" class="day-card">
+            <view class="dcard-head">
+              <view class="dcard-left">
+                <text class="dcard-mood-ico">{{item.moodIcon}}</text>
+                <view class="dcard-info">
+                  <text class="dcard-target">{{item.target || '某人'}}</text>
+                  <view class="dcard-flames">
+                    <text wx:for="{{item.moodFlames}}" wx:key="*this" wx:for-item="fi" class="flame">🔥</text>
+                  </view>
+                </view>
+              </view>
+              <view class="dcard-right">
+                <view class="dcard-btns">
+                  <view class="dcard-btn" catchtap="playAudio" data-id="{{item.id}}"><view class="ico ico-sm ico-vol-g"></view></view>
+                  <view class="dcard-btn" catchtap="editGrudge" data-id="{{item.id}}"><view class="ico ico-sm ico-edit-g"></view></view>
+                  <view class="dcard-btn" catchtap="shareGrudge" data-id="{{item.id}}"><view class="ico ico-sm ico-share-g"></view></view>
+                </view>
+                <text class="dcard-time">发生时间: {{item.dateDisplay}}</text>
+                <text class="dcard-time">记录时间: {{item.createdAtDisplay}}</text>
+              </view>
+            </view>
+            <text class="dcard-content">{{item.content}}</text>
+            <image wx:if="{{item.imageUrl}}" class="dcard-img" src="{{item.imageUrl}}" mode="aspectFill" />
+          </view>
+        </view>
+      </view>
+
+    </view>
+
+  </scroll-view>
+
+</view>

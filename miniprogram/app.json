@@ -1,0 +1,43 @@
+{
+  "pages": [
+    "pages/diary/diary",
+    "pages/calendar/calendar",
+    "pages/subscriptions/subscriptions"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "记仇本",
+    "navigationBarBackgroundColor": "#f5f0e8",
+    "backgroundColor": "#f5f0e8"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#c0392b",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/diary/diary",
+        "text": "📖 日记"
+      },
+      {
+        "pagePath": "pages/calendar/calendar",
+        "text": "📅 日历"
+      },
+      {
+        "pagePath": "pages/subscriptions/subscriptions",
+        "text": "🔔 订阅"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "permission": {
+    "scope.record": {
+      "desc": "需要录音权限，用于语音记录仇恨"
+    },
+    "scope.writePhotosAlbum": {
+      "desc": "保存图片到相册"
+    }
+  }
+}

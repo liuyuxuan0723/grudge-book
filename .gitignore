@@ -1,0 +1,11 @@
+.env
+.claude
+
+# 后端数据库文件
+backend/*.db
+backend/*.db-shm
+backend/*.db-wal
+
+# Go 编译产物
+backend/grudge-book
+backend/*.exe

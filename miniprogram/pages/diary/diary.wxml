@@ -1,0 +1,310 @@
+<view class="page-wrap">
+
+  <!-- Status Bar Spacer -->
+  <view style="height: {{statusBarHeight}}px; background-color: #f5f0e8;"></view>
+
+  <!-- ═══ HEADER ═══ -->
+  <view class="header" id="appHeader">
+    <view class="header-inner">
+      <view class="header-left">
+        <view class="title-row">
+          <input
+            wx:if="{{isEditingName}}"
+            class="title-input"
+            value="{{appName}}"
+            bindinput="onNameInput"
+            bindblur="onNameSave"
+            bindconfirm="onNameSave"
+            focus="{{true}}"
+            maxlength="12"
+          />
+          <text wx:else class="app-title" bindtap="startEditName">{{appName}}</text>
+          <view class="sub-badge">
+            <text class="sub-badge-text">🔔 {{subscriberCount}} 人关注</text>
+          </view>
+        </view>
+        <text class="app-subtitle">气死我了！</text>
+      </view>
+
+      <view class="header-nav">
+        <navigator url="/pages/diary/diary" open-type="switchTab">
+          <view class="nav-btn nav-active">
+            <text class="nav-ico">📖</text>
+          </view>
+        </navigator>
+        <navigator url="/pages/calendar/calendar" open-type="switchTab">
+          <view class="nav-btn">
+            <text class="nav-ico">📅</text>
+          </view>
+        </navigator>
+        <navigator url="/pages/subscriptions/subscriptions" open-type="switchTab">
+          <view class="nav-btn">
+            <text class="nav-ico">🔔</text>
+          </view>
+        </navigator>
+      </view>
+    </view>
+    <view class="header-divider"></view>
+  </view>
+
+  <!-- ═══ SCROLL CONTENT ═══ -->
+  <scroll-view
+    scroll-y
+    class="content-scroll"
+    style="height: {{contentHeight}}px"
+    enhanced="{{true}}"
+    show-scrollbar="{{false}}"
+  >
+
+    <!-- ══════════════════════════════════
+         DIARY VIEW
+    ══════════════════════════════════ -->
+    <view class="view-diary">
+
+      <view wx:if="{{grudges.length === 0}}" class="empty-state">
+        <text class="empty-ico">📖</text>
+        <text class="empty-text">本本还是空的，快去记一笔吧</text>
+      </view>
+
+      <view wx:else class="masonry-grid">
+
+        <!-- Left Column -->
+        <view class="masonry-col">
+          <view wx:for="{{leftColumn}}" wx:key="id" class="grudge-card" bindtap="openDetail" data-id="{{item.id}}">
+            <!-- Card with image -->
+            <view wx:if="{{item.imageUrl}}" class="card-img-section">
+              <image class="card-img" src="{{item.imageUrl}}" mode="aspectFill" lazy-load="{{true}}" />
+              <view class="card-overlay-btns">
+                <view wx:if="{{item.audioPath}}" class="ovl-btn" catchtap="playAudio" data-id="{{item.id}}"><view class="ico ico-sm ico-vol-w"></view></view>
+                <view class="ovl-btn" catchtap="editGrudge" data-id="{{item.id}}"><view class="ico ico-sm ico-edit-w"></view></view>
+                <view class="ovl-btn" catchtap="shareGrudge" data-id="{{item.id}}"><view class="ico ico-sm ico-share-w"></view></view>
+                <view class="ovl-btn ovl-del" catchtap="deleteGrudge" data-id="{{item.id}}"><view class="ico ico-sm ico-trash-w"></view></view>
+              </view>
+            </view>
+            <!-- Card no-image header -->
+            <view wx:else class="card-top-noimg">
+              <text class="card-mood-lg">{{item.moodIcon}}</text>
+              <view class="card-inline-btns">
+                <view wx:if="{{item.audioPath}}" class="inline-btn" catchtap="playAudio" data-id="{{item.id}}"><view class="ico ico-sm ico-vol-g"></view></view>
+                <view class="inline-btn" catchtap="editGrudge" data-id="{{item.id}}"><view class="ico ico-sm ico-edit-g"></view></view>
+                <view class="inline-btn" catchtap="shareGrudge" data-id="{{item.id}}"><view class="ico ico-sm ico-share-g"></view></view>
+                <view class="inline-btn" catchtap="deleteGrudge" data-id="{{item.id}}"><view class="ico ico-sm ico-trash-g"></view></view>
+              </view>
+            </view>
+            <!-- Card body -->
+            <view class="card-body">
+              <view class="card-target-row">
+                <text wx:if="{{item.imageUrl}}" class="card-mood-sm">{{item.moodIcon}}</text>
+                <text class="card-target">对：{{item.target || '某人'}}</text>
+              </view>
+              <text class="card-content">{{item.content}}</text>
+              <view class="card-footer">
+                <text class="card-mood-label" style="color: {{item.moodColor}}">{{item.moodLabel}}</text>
+                <text class="card-date">{{item.dateShort}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <!-- Right Column -->
+        <view class="masonry-col">
+          <view wx:for="{{rightColumn}}" wx:key="id" class="grudge-card" bindtap="openDetail" data-id="{{item.id}}">
+            <view wx:if="{{item.imageUrl}}" class="card-img-section">
+              <image class="card-img" src="{{item.imageUrl}}" mode="aspectFill" lazy-load="{{true}}" />
+              <view class="card-overlay-btns">
+                <view wx:if="{{item.audioPath}}" class="ovl-btn" catchtap="playAudio" data-id="{{item.id}}"><view class="ico ico-sm ico-vol-w"></view></view>
+                <view class="ovl-btn" catchtap="editGrudge" data-id="{{item.id}}"><view class="ico ico-sm ico-edit-w"></view></view>
+                <view class="ovl-btn" catchtap="shareGrudge" data-id="{{item.id}}"><view class="ico ico-sm ico-share-w"></view></view>
+                <view class="ovl-btn ovl-del" catchtap="deleteGrudge" data-id="{{item.id}}"><view class="ico ico-sm ico-trash-w"></view></view>
+              </view>
+            </view>
+            <view wx:else class="card-top-noimg">
+              <text class="card-mood-lg">{{item.moodIcon}}</text>
+              <view class="card-inline-btns">
+                <view wx:if="{{item.audioPath}}" class="inline-btn" catchtap="playAudio" data-id="{{item.id}}"><view class="ico ico-sm ico-vol-g"></view></view>
+                <view class="inline-btn" catchtap="editGrudge" data-id="{{item.id}}"><view class="ico ico-sm ico-edit-g"></view></view>
+                <view class="inline-btn" catchtap="shareGrudge" data-id="{{item.id}}"><view class="ico ico-sm ico-share-g"></view></view>
+                <view class="inline-btn" catchtap="deleteGrudge" data-id="{{item.id}}"><view class="ico ico-sm ico-trash-g"></view></view>
+              </view>
+            </view>
+            <view class="card-body">
+              <view class="card-target-row">
+                <text wx:if="{{item.imageUrl}}" class="card-mood-sm">{{item.moodIcon}}</text>
+                <text class="card-target">对：{{item.target || '某人'}}</text>
+              </view>
+              <text class="card-content">{{item.content}}</text>
+              <view class="card-footer">
+                <text class="card-mood-label" style="color: {{item.moodColor}}">{{item.moodLabel}}</text>
+                <text class="card-date">{{item.dateShort}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+      </view>
+    </view>
+
+  </scroll-view>
+
+  <!-- ═══ FAB ═══ -->
+  <view class="fab" bindtap="openAddModal">
+    <text class="fab-icon">+</text>
+  </view>
+
+  <!-- ═══════════════════════════════════════
+       ADD / EDIT MODAL
+  ═══════════════════════════════════════ -->
+  <view wx:if="{{isModalOpen}}" class="modal-mask" bindtap="closeModal">
+    <view class="modal-sheet" catchtap="stopPropagation">
+
+      <view class="modal-header">
+        <text class="modal-title">记一笔</text>
+        <view class="modal-close" bindtap="closeModal"><view class="ico ico-md ico-close-g"></view></view>
+      </view>
+
+      <!-- Target Input -->
+      <view class="form-field">
+        <text class="field-label">记仇对象</text>
+        <input
+          class="field-input"
+          value="{{formTarget}}"
+          bindinput="onFormTargetInput"
+          placeholder="是谁惹你了？"
+          placeholder-style="color: rgba(44,36,22,0.3)"
+          maxlength="30"
+        />
+      </view>
+
+      <!-- Mood Selector -->
+      <view class="form-field">
+        <text class="field-label">心情等级</text>
+        <view class="mood-row">
+          <view
+            wx:for="{{moods}}"
+            wx:key="level"
+            class="mood-item {{formMood === item.level ? 'mood-active' : ''}}"
+            bindtap="selectMood"
+            data-level="{{item.level}}"
+          >
+            <text class="mood-ico">{{item.icon}}</text>
+            <text class="mood-lbl {{formMood === item.level ? 'mood-lbl-on' : ''}}" style="{{formMood === item.level ? 'color:' + item.color : ''}}">{{item.label}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- Content -->
+      <view class="form-field">
+        <text class="field-label">详细经过</text>
+        <view class="content-box">
+          <textarea
+            class="content-ta"
+            value="{{formContent}}"
+            bindinput="onFormContentInput"
+            placeholder="写下你的不爽（或者小确幸）..."
+            placeholder-style="color: rgba(44,36,22,0.3)"
+            auto-height="{{true}}"
+            maxlength="500"
+            adjust-position="{{true}}"
+          />
+
+          <!-- Image preview -->
+          <view wx:if="{{formImage}}" class="img-preview-wrap">
+            <image class="img-preview" src="{{formImage}}" mode="aspectFill" />
+            <view class="img-del" catchtap="removeImage"><view class="ico ico-sm ico-close-w"></view></view>
+          </view>
+
+          <!-- Audio indicator -->
+          <view wx:if="{{formAudio}}" class="audio-tag">
+            <text>🎵 已录制语音</text>
+          </view>
+
+          <!-- Toolbar -->
+          <view class="content-toolbar">
+            <view class="toolbar-left">
+              <view class="tbtn" catchtap="chooseImage"><view class="ico ico-lg ico-camera-g"></view></view>
+              <view class="tbtn" catchtap="toggleRecording"><view class="ico ico-lg {{isRecording ? 'ico-mic-r' : 'ico-mic-g'}}"></view></view>
+            </view>
+            <view class="submit-btn {{!formContent ? 'submit-off' : ''}}" catchtap="saveGrudge">
+              <view class="ico ico-sm ico-send-w" style="margin-right: 8rpx;"></view>
+              <text class="submit-text">记下了</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+    </view>
+  </view>
+
+  <!-- ═══════════════════════════════════════
+       DETAIL MODAL
+  ═══════════════════════════════════════ -->
+  <view wx:if="{{isDetailOpen}}" class="modal-mask" bindtap="closeDetail">
+    <view class="detail-modal" catchtap="stopPropagation">
+
+      <view class="detail-header">
+        <view class="detail-mood-big">{{detailGrudge.moodIcon}}</view>
+        <view class="detail-header-info">
+          <text class="detail-target">{{detailGrudge.target || '某人'}}</text>
+          <view class="detail-flames">
+            <text wx:for="{{detailGrudge.moodFlames}}" wx:key="*this" wx:for-item="fi" class="flame-big">🔥</text>
+          </view>
+          <text class="detail-mood-label" style="color: {{detailGrudge.moodColor}}">{{detailGrudge.moodLabel}}</text>
+        </view>
+        <view class="detail-close" bindtap="closeDetail">
+          <view class="ico ico-md ico-close-g"></view>
+        </view>
+      </view>
+
+      <view class="detail-body">
+        <view class="detail-section">
+          <text class="detail-label">详细经过</text>
+          <text class="detail-content">{{detailGrudge.content}}</text>
+        </view>
+
+        <view wx:if="{{detailGrudge.imageUrl}}" class="detail-section">
+          <text class="detail-label">相关图片</text>
+          <image class="detail-image" src="{{detailGrudge.imageUrl}}" mode="widthFix" />
+        </view>
+
+        <view wx:if="{{detailGrudge.audioPath}}" class="detail-section">
+          <text class="detail-label">语音记录</text>
+          <view class="detail-audio" catchtap="playAudio" data-id="{{detailGrudge.id}}">
+            <view class="ico ico-lg ico-vol-g"></view>
+            <text class="detail-audio-text">点击播放语音</text>
+          </view>
+        </view>
+
+        <view class="detail-section">
+          <text class="detail-label">时间信息</text>
+          <view class="detail-time-box">
+            <view class="detail-time-row">
+              <text class="detail-time-label">发生时间：</text>
+              <text class="detail-time-value">{{detailGrudge.dateDisplay}}</text>
+            </view>
+            <view class="detail-time-row">
+              <text class="detail-time-label">记录时间：</text>
+              <text class="detail-time-value">{{detailGrudge.createdAtDisplay}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="detail-actions">
+        <view class="detail-btn detail-btn-edit" catchtap="editGrudge" data-id="{{detailGrudge.id}}">
+          <view class="ico ico-sm ico-edit-w"></view>
+          <text class="detail-btn-text">编辑</text>
+        </view>
+        <view class="detail-btn detail-btn-share" catchtap="shareGrudge" data-id="{{detailGrudge.id}}">
+          <view class="ico ico-sm ico-share-w"></view>
+          <text class="detail-btn-text">分享</text>
+        </view>
+        <view class="detail-btn detail-btn-delete" catchtap="deleteGrudge" data-id="{{detailGrudge.id}}">
+          <view class="ico ico-sm ico-trash-w"></view>
+          <text class="detail-btn-text">删除</text>
+        </view>
+      </view>
+
+    </view>
+  </view>
+
+</view>

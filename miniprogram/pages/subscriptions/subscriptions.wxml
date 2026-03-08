@@ -1,0 +1,96 @@
+<view class="page-wrap">
+
+  <!-- Status Bar Spacer -->
+  <view style="height: {{statusBarHeight}}px; background-color: #f5f0e8;"></view>
+
+  <!-- ═══ HEADER ═══ -->
+  <view class="header" id="appHeader">
+    <view class="header-inner">
+      <view class="header-left">
+        <view class="title-row">
+          <text class="app-title">{{appName}}</text>
+        </view>
+        <text class="app-subtitle">订阅视图</text>
+      </view>
+
+      <view class="header-nav">
+        <navigator url="/pages/diary/diary" open-type="switchTab" hover-class="none">
+          <view class="nav-btn">
+            <text class="nav-ico">📖</text>
+          </view>
+        </navigator>
+        <navigator url="/pages/calendar/calendar" open-type="switchTab" hover-class="none">
+          <view class="nav-btn">
+            <text class="nav-ico">📅</text>
+          </view>
+        </navigator>
+        <navigator url="/pages/subscriptions/subscriptions" open-type="switchTab" hover-class="none">
+          <view class="nav-btn-wrap">
+            <view class="nav-btn nav-active">
+              <text class="nav-ico">🔔</text>
+            </view>
+            <view wx:if="{{mySubscriptions.length > 0}}" class="badge-dot"></view>
+          </view>
+        </navigator>
+      </view>
+    </view>
+    <view class="header-divider"></view>
+  </view>
+
+  <!-- ═══ SCROLL CONTENT ═══ -->
+  <scroll-view
+    scroll-y
+    class="content-scroll"
+    style="height: {{contentHeight}}px"
+    enhanced="{{true}}"
+    show-scrollbar="{{false}}"
+  >
+
+    <!-- ══════════════════════════════════
+         SUBSCRIPTIONS VIEW
+    ══════════════════════════════════ -->
+    <view class="view-subs">
+
+      <view class="subs-head">
+        <text class="subs-title">我的订阅 ({{mySubscriptions.length}}/5)</text>
+      </view>
+
+      <!-- 订阅消息授权提示 -->
+      <view wx:if="{{!hasSubscribeAuth}}" class="auth-tip-card">
+        <view class="auth-tip-icon">🔔</view>
+        <view class="auth-tip-content">
+          <text class="auth-tip-title">开启订阅通知</text>
+          <text class="auth-tip-desc">授权后可以接收订阅提醒和内容更新通知</text>
+        </view>
+        <view class="auth-tip-btn" bindtap="requestSubscribePermission">
+          <text>去授权</text>
+        </view>
+      </view>
+
+      <view wx:if="{{mySubscriptions.length === 0}}" class="subs-empty">
+        <text class="subs-empty-ico">🔕</text>
+        <text class="subs-empty-txt">还没有订阅任何记仇本</text>
+        <text class="subs-empty-hint">只有通过好友分享的链接才能订阅哦</text>
+      </view>
+
+      <view wx:else class="subs-list">
+        <view wx:for="{{mySubscriptions}}" wx:key="id" class="sub-item">
+          <view class="sub-avatar">
+            <text class="sub-avatar-char">{{item.firstChar}}</text>
+          </view>
+          <view class="sub-info">
+            <text class="sub-name">{{item.name}}</text>
+            <text class="sub-url">{{item.url}}</text>
+          </view>
+          <view class="sub-btns">
+            <view class="sub-btn" catchtap="visitSubscription" data-id="{{item.id}}" data-name="{{item.name}}"><view class="ico ico-md ico-send-g"></view></view>
+            <view class="sub-btn sub-del" catchtap="unsubscribe" data-id="{{item.id}}"><view class="ico ico-md ico-trash-g"></view></view>
+          </view>
+        </view>
+      </view>
+
+    </view>
+
+  </scroll-view>
+
+</view>
