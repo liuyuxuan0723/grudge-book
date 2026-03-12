@@ -39,9 +39,7 @@ func SetupRouter(cfg *config.Config) *gin.Engine {
 			grudges := authorized.Group("/grudges")
 			{
 				grudges.GET("", controllers.GetGrudges)              // 获取所有记录
-				grudges.POST("", func(c *gin.Context) {             // 创建记录
-					controllers.CreateGrudge(c, cfg)
-				})
+				grudges.POST("", controllers.CreateGrudge)          // 创建记录
 				grudges.GET("/:id", controllers.GetGrudgeByID)       // 获取单条记录
 				grudges.PUT("/:id", controllers.UpdateGrudge)        // 更新记录
 				grudges.DELETE("/:id", controllers.DeleteGrudge)     // 删除记录
@@ -52,6 +50,7 @@ func SetupRouter(cfg *config.Config) *gin.Engine {
 			subscriptions := authorized.Group("/subscriptions")
 			{
 				subscriptions.GET("", controllers.GetSubscriptions)          // 获取订阅列表
+				subscriptions.GET("/feed", controllers.GetSubscriptionFeed)  // 订阅动态 feed
 				subscriptions.POST("", func(c *gin.Context) {                // 添加订阅
 					controllers.CreateSubscription(c, cfg)
 				})

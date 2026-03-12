@@ -10,8 +10,7 @@ type Config struct {
 	CORSOrigins             string
 	WeChatAppID             string
 	WeChatAppSecret         string
-	WeChatTmplNewSub        string
-	WeChatTmplContentUpdate string
+	WeChatTmplNewSub string
 }
 
 func Load() *Config {
@@ -23,8 +22,7 @@ func Load() *Config {
 		CORSOrigins:             getEnv("CORS_ORIGINS", "*"),
 		WeChatAppID:             getEnv("WECHAT_APP_ID", ""),
 		WeChatAppSecret:         getEnv("WECHAT_APP_SECRET", ""),
-		WeChatTmplNewSub:        getEnv("WECHAT_TMPL_NEW_SUBSCRIPTION", ""),
-		WeChatTmplContentUpdate: getEnv("WECHAT_TMPL_CONTENT_UPDATE", ""),
+		WeChatTmplNewSub: getEnv("WECHAT_TMPL_NEW_SUBSCRIPTION", ""),
 	}
 }
 

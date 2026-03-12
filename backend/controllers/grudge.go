@@ -1,13 +1,9 @@
 package controllers
 
 import (
-	"fmt"
-	"log"
-	"grudge-book/config"
 	"grudge-book/database"
 	"grudge-book/middleware"
 	"grudge-book/models"
-	"grudge-book/utils"
 	"net/http"
 
 	"github.com/gin-gonic/gin"
@@ -42,7 +38,7 @@ func GetGrudgeByID(c *gin.Context) {
 }
 
 // CreateGrudge 创建新记录
-func CreateGrudge(c *gin.Context, cfg *config.Config) {
+func CreateGrudge(c *gin.Context) {
 	userID := middleware.GetUserID(c)
 
 	var req models.CreateGrudgeRequest
@@ -67,70 +63,7 @@ func CreateGrudge(c *gin.Context, cfg *config.Config) {
 		return
 	}
 
-	// 通知订阅者（异步）
-	go func() {
-		// 查找所有订阅了当前用户的人
-		var subscriptions []models.Subscription
-		if err := database.DB.Where("target_id = ?", userID).Find(&subscriptions).Error; err != nil {
-			log.Printf("Failed to get subscribers: %v", err)
-			return
-		}
-
-		if len(subscriptions) == 0 {
-			return
-		}
-
-		// 获取当前用户信息
-		var currentUser models.User
-		if err := database.DB.Where("open_id = ?", userID).First(&currentUser).Error; err != nil {
-			log.Printf("Failed to get current user for notification: %v", err)
-			return
-		}
-
-		publisherName := currentUser.Nickname
-		if publisherName == "" {
-			publisherName = "某人"
-		}
-
-		// 生成内容摘要
-		contentSummary := fmt.Sprintf("对%s很%s", req.Target, getMoodLabel(req.Mood))
-		if len(contentSummary) > 20 {
-			contentSummary = contentSummary[:20]
-		}
-
-		// 发送通知给每个订阅者
-		for _, sub := range subscriptions {
-			if err := utils.SendContentUpdateNotice(
-				cfg.WeChatAppID,
-				cfg.WeChatAppSecret,
-				cfg.WeChatTmplContentUpdate,
-				sub.UserID, // 发送给订阅者
-				publisherName,
-				contentSummary,
-			); err != nil {
-				log.Printf("Failed to send update notice to %s: %v", sub.UserID, err)
-			} else {
-				log.Printf("Update notice sent to subscriber %s", sub.UserID)
-			}
-		}
-	}()
-
 	c.JSON(http.StatusCreated, grudge)
-}
-
-// 辅助函数：根据 mood 等级返回描述
-func getMoodLabel(mood int) string {
-	labels := map[int]string{
-		1: "吐槽",
-		2: "不爽",
-		3: "生气",
-		4: "超级气",
-		5: "记一辈子",
-	}
-	if label, ok := labels[mood]; ok {
-		return label
-	}
-	return "生气"
 }
 
 // UpdateGrudge 更新记录

@@ -16,3 +16,9 @@ type CreateSubscriptionRequest struct {
 	Name     string `json:"name" binding:"required"`
 	Avatar   string `json:"avatar"`
 }
+
+// FeedItem 订阅动态条目，包含记仇内容和发布者名称
+type FeedItem struct {
+	Grudge
+	PublisherName string `json:"publisherName"`
+}

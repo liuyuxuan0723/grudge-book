@@ -95,6 +95,52 @@ func CreateSubscription(c *gin.Context, cfg *config.Config) {
 	c.JSON(http.StatusCreated, subscription)
 }
 
+// GetSubscriptionFeed 获取已订阅用户的最新记仇动态
+func GetSubscriptionFeed(c *gin.Context) {
+	userID := middleware.GetUserID(c)
+
+	// 先取出当前用户订阅的所有目标用户 ID
+	var subscriptions []models.Subscription
+	if err := database.DB.Where("user_id = ?", userID).Find(&subscriptions).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to fetch subscriptions"})
+		return
+	}
+
+	if len(subscriptions) == 0 {
+		c.JSON(http.StatusOK, []models.FeedItem{})
+		return
+	}
+
+	targetIDs := make([]string, 0, len(subscriptions))
+	subNameByID := make(map[string]string, len(subscriptions))
+	for _, s := range subscriptions {
+		targetIDs = append(targetIDs, s.TargetID)
+		subNameByID[s.TargetID] = s.Name
+	}
+
+	// 查最近 30 条记仇，跨所有订阅目标
+	var grudges []models.Grudge
+	if err := database.DB.
+		Where("user_id IN ?", targetIDs).
+		Order("created_at DESC").
+		Limit(30).
+		Find(&grudges).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to fetch feed"})
+		return
+	}
+
+	// 组装带发布者名称的 feed
+	feed := make([]models.FeedItem, 0, len(grudges))
+	for _, g := range grudges {
+		feed = append(feed, models.FeedItem{
+			Grudge:        g,
+			PublisherName: subNameByID[g.UserID],
+		})
+	}
+
+	c.JSON(http.StatusOK, feed)
+}
+
 // DeleteSubscription 取消订阅
 func DeleteSubscription(c *gin.Context) {
 	userID := middleware.GetUserID(c)
@@ -105,7 +151,7 @@ func DeleteSubscription(c *gin.Context) {
 	if err != nil {
 		log.Printf("Invalid subscription ID format: %s, error: %v", idStr, err)
 		c.JSON(http.StatusBadRequest, gin.H{
-			"error": "Invalid subscription ID",
+			"error":  "Invalid subscription ID",
 			"detail": "ID must be a numeric value",
 		})
 		return
