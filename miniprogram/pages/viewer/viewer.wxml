@@ -1,0 +1,154 @@
+<view class="page-wrap">
+
+  <!-- ═══ HEADER ═══ -->
+  <view class="v-header" id="viewerHeader">
+    <view class="v-title-row">
+      <view class="v-title-left">
+        <text class="v-title">{{ownerName}}</text>
+      </view>
+      <view
+        class="subscribe-btn {{isSubscribed ? 'subscribe-btn-done' : ''}} {{isSubscribing ? 'subscribe-btn-loading' : ''}}"
+        bindtap="subscribeOwner"
+      >
+        <text class="subscribe-btn-text">{{isSubscribed ? '✓ 已订阅' : (isSubscribing ? '订阅中…' : '+ 订阅')}}</text>
+      </view>
+    </view>
+    <view class="v-back" bindtap="goBack">
+      <text class="v-back-arrow">←</text>
+      <text class="v-back-text">我的主页</text>
+    </view>
+    <view class="v-divider"></view>
+  </view>
+
+  <!-- ═══ CONTENT ═══ -->
+  <scroll-view
+    scroll-y
+    class="content-scroll"
+    style="height: {{contentHeight}}px"
+    enhanced="{{true}}"
+    show-scrollbar="{{false}}"
+  >
+    <view class="view-diary">
+
+      <view wx:if="{{grudges.length === 0}}" class="empty-state">
+        <text class="empty-ico">📖</text>
+        <text class="empty-text">这本记仇本还是空的</text>
+      </view>
+
+      <view wx:else class="masonry-grid">
+
+        <!-- Left Column -->
+        <view class="masonry-col">
+          <view wx:for="{{leftColumn}}" wx:key="id" class="grudge-card" bindtap="openDetail" data-id="{{item.id}}">
+            <view wx:if="{{item.imageUrl}}" class="card-img-section">
+              <image class="card-img" src="{{item.imageUrl}}" mode="aspectFill" lazy-load="{{true}}" />
+              <view wx:if="{{item.audioPath}}" class="card-overlay-btns">
+                <view class="ovl-btn" catchtap="playAudio" data-id="{{item.id}}"><view class="ico ico-sm ico-vol-w"></view></view>
+              </view>
+            </view>
+            <view wx:else class="card-top-noimg">
+              <text class="card-mood-lg">{{item.moodIcon}}</text>
+              <view wx:if="{{item.audioPath}}" class="card-inline-btns">
+                <view class="inline-btn" catchtap="playAudio" data-id="{{item.id}}"><view class="ico ico-sm ico-vol-g"></view></view>
+              </view>
+            </view>
+            <view class="card-body">
+              <view class="card-target-row">
+                <text wx:if="{{item.imageUrl}}" class="card-mood-sm">{{item.moodIcon}}</text>
+                <text class="card-target">对：{{item.target || '某人'}}</text>
+              </view>
+              <text class="card-content">{{item.content}}</text>
+              <view class="card-footer">
+                <text class="card-mood-label" style="color: {{item.moodColor}}">{{item.moodLabel}}</text>
+                <text class="card-date">{{item.dateShort}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <!-- Right Column -->
+        <view class="masonry-col">
+          <view wx:for="{{rightColumn}}" wx:key="id" class="grudge-card" bindtap="openDetail" data-id="{{item.id}}">
+            <view wx:if="{{item.imageUrl}}" class="card-img-section">
+              <image class="card-img" src="{{item.imageUrl}}" mode="aspectFill" lazy-load="{{true}}" />
+              <view wx:if="{{item.audioPath}}" class="card-overlay-btns">
+                <view class="ovl-btn" catchtap="playAudio" data-id="{{item.id}}"><view class="ico ico-sm ico-vol-w"></view></view>
+              </view>
+            </view>
+            <view wx:else class="card-top-noimg">
+              <text class="card-mood-lg">{{item.moodIcon}}</text>
+              <view wx:if="{{item.audioPath}}" class="card-inline-btns">
+                <view class="inline-btn" catchtap="playAudio" data-id="{{item.id}}"><view class="ico ico-sm ico-vol-g"></view></view>
+              </view>
+            </view>
+            <view class="card-body">
+              <view class="card-target-row">
+                <text wx:if="{{item.imageUrl}}" class="card-mood-sm">{{item.moodIcon}}</text>
+                <text class="card-target">对：{{item.target || '某人'}}</text>
+              </view>
+              <text class="card-content">{{item.content}}</text>
+              <view class="card-footer">
+                <text class="card-mood-label" style="color: {{item.moodColor}}">{{item.moodLabel}}</text>
+                <text class="card-date">{{item.dateShort}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- ═══ DETAIL MODAL ═══ -->
+  <view wx:if="{{isDetailOpen}}" class="modal-mask" bindtap="closeDetail">
+    <view class="detail-modal" catchtap="stopPropagation">
+
+      <view class="detail-header">
+        <view class="detail-mood-big">{{detailGrudge.moodIcon}}</view>
+        <view class="detail-header-info">
+          <text class="detail-target">{{detailGrudge.target || '某人'}}</text>
+          <view class="detail-flames">
+            <text wx:for="{{detailGrudge.moodFlames}}" wx:key="*this" wx:for-item="fi" class="flame-big">🔥</text>
+          </view>
+          <text class="detail-mood-label" style="color: {{detailGrudge.moodColor}}">{{detailGrudge.moodLabel}}</text>
+        </view>
+        <view class="detail-close" bindtap="closeDetail">
+          <view class="ico ico-md ico-close-g"></view>
+        </view>
+      </view>
+
+      <view class="detail-body">
+        <view class="detail-section">
+          <text class="detail-label">详细经过</text>
+          <text class="detail-content">{{detailGrudge.content}}</text>
+        </view>
+        <view wx:if="{{detailGrudge.imageUrl}}" class="detail-section">
+          <text class="detail-label">相关图片</text>
+          <image class="detail-image" src="{{detailGrudge.imageUrl}}" mode="widthFix" />
+        </view>
+        <view wx:if="{{detailGrudge.audioPath}}" class="detail-section">
+          <text class="detail-label">语音记录</text>
+          <view class="detail-audio" catchtap="playAudio" data-id="{{detailGrudge.id}}">
+            <view class="ico ico-lg ico-vol-g"></view>
+            <text class="detail-audio-text">点击播放语音</text>
+          </view>
+        </view>
+        <view class="detail-section">
+          <text class="detail-label">时间信息</text>
+          <view class="detail-time-box">
+            <view class="detail-time-row">
+              <text class="detail-time-label">发生时间：</text>
+              <text class="detail-time-value">{{detailGrudge.dateDisplay}}</text>
+            </view>
+            <view class="detail-time-row">
+              <text class="detail-time-label">记录时间：</text>
+              <text class="detail-time-value">{{detailGrudge.createdAtDisplay}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+    </view>
+  </view>
+
+</view>

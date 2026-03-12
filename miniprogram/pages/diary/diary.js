@@ -1,4 +1,5 @@
-const { grudgeApi, subscriptionApi, settingApi, authApi } = require('../../utils/api.js')
+const { grudgeApi, settingApi, authApi } = require('../../utils/api.js')
+const envConfig = require('../../config/env.js')
 
 const MOODS = [
   { level: 1, label: '吐槽', color: '#3b82f6', icon: '😒' },
@@ -36,6 +37,8 @@ Page({
     appName: '记仇本',
     isEditingName: false,
     subscriberCount: 0,
+    isDev: false,
+
 
     grudges: [],
     leftColumn: [],
@@ -53,18 +56,20 @@ Page({
     isDetailOpen: false,
     detailGrudge: null,
 
-    // 订阅查看相关
-    isViewingSubscription: false,
-    currentSubscriptionName: '',
-
     moods: MOODS
   },
 
-  onLoad() {
+  onLoad(options) {
     const info = wx.getWindowInfo()
+    const { envVersion } = wx.getAccountInfoSync().miniProgram
+    const isDev = envConfig.devMode != null
+      ? !!envConfig.devMode
+      : envVersion === 'develop'
     this.setData({
-      statusBarHeight: info.statusBarHeight || 20
+      statusBarHeight: info.statusBarHeight || 20,
+      isDev
     })
+
     this.loadData()
   },
 
@@ -96,7 +101,6 @@ Page({
 
     try {
       if (!authApi.isLoggedIn()) {
-        console.log('未登录，尝试自动登录...')
         const app = getApp()
         await app.login()
       }
@@ -106,18 +110,16 @@ Page({
         settingApi.getAppName()
       ])
 
-      const grudges = (grudgesData || []).map(g => {
-        return this._enrichGrudge({
-          id: g.grudgeId,
-          date: g.date,
-          createdAt: g.createdAt,
-          target: g.target,
-          mood: g.mood,
-          content: g.content,
-          imageUrl: g.imageUrl || null,
-          audioPath: g.audioPath || null
-        })
-      })
+      const grudges = (grudgesData || []).map(g => this._enrichGrudge({
+        id: g.grudgeId,
+        date: g.date,
+        createdAt: g.createdAt,
+        target: g.target,
+        mood: g.mood,
+        content: g.content,
+        imageUrl: g.imageUrl || null,
+        audioPath: g.audioPath || null
+      }))
 
       const appName = appNameData.appName || '记仇本'
 
@@ -131,11 +133,7 @@ Page({
       wx.setNavigationBarTitle({ title: appName })
     } catch (err) {
       console.error('加载数据失败:', err)
-      wx.showToast({
-        title: '加载失败',
-        icon: 'none',
-        duration: 2000
-      })
+      wx.showToast({ title: '加载失败', icon: 'none', duration: 2000 })
     } finally {
       wx.hideLoading()
     }
@@ -227,14 +225,6 @@ Page({
         }
       }
     })
-  },
-
-  shareGrudge(e) {
-    const id = e.currentTarget.dataset.id
-    const g = this.data.grudges.find(x => x.id === id)
-    if (!g) return
-    this.setData({ isDetailOpen: false })
-    wx.showToast({ title: '请使用右上角菜单分享', icon: 'none', duration: 2000 })
   },
 
   playAudio(e) {
@@ -399,10 +389,21 @@ Page({
 
   stopPropagation() {},
 
+  previewViewerMode() {
+    const ownerId = envConfig.debugOwnerId || 'debug_test_user'
+    const ownerName = encodeURIComponent(envConfig.debugOwnerName || '测试记仇本')
+    wx.navigateTo({
+      url: `/pages/viewer/viewer?ownerId=${ownerId}&ownerName=${ownerName}`
+    })
+  },
+
   onShareAppMessage() {
+    const app = getApp()
+    const openId = app.globalData.openId || ''
+    const ownerName = encodeURIComponent(this.data.appName)
     return {
       title: `${this.data.appName} - 来看看我记了什么仇！`,
-      path: '/pages/diary/diary'
+      path: `/pages/viewer/viewer?ownerId=${openId}&ownerName=${ownerName}`
     }
   }
 })

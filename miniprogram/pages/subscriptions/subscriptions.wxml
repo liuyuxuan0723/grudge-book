@@ -10,7 +10,7 @@
         <view class="title-row">
           <text class="app-title">{{appName}}</text>
         </view>
-        <text class="app-subtitle">订阅视图</text>
+        <text class="app-subtitle">订阅</text>
       </view>
 
       <view class="header-nav">
@@ -51,21 +51,11 @@
     ══════════════════════════════════ -->
     <view class="view-subs">
 
+      <!-- ── 已订阅的记仇本 ── -->
       <view class="subs-head">
         <text class="subs-title">我的订阅 ({{mySubscriptions.length}}/5)</text>
       </view>
 
-      <!-- 订阅消息授权提示 -->
-      <view wx:if="{{!hasSubscribeAuth}}" class="auth-tip-card">
-        <view class="auth-tip-icon">🔔</view>
-        <view class="auth-tip-content">
-          <text class="auth-tip-title">开启订阅通知</text>
-          <text class="auth-tip-desc">授权后可以接收订阅提醒和内容更新通知</text>
-        </view>
-        <view class="auth-tip-btn" bindtap="requestSubscribePermission">
-          <text>去授权</text>
-        </view>
-      </view>
 
       <view wx:if="{{mySubscriptions.length === 0}}" class="subs-empty">
         <text class="subs-empty-ico">🔕</text>
@@ -85,6 +75,40 @@
           <view class="sub-btns">
             <view class="sub-btn" catchtap="visitSubscription" data-id="{{item.id}}" data-name="{{item.name}}"><view class="ico ico-md ico-send-g"></view></view>
             <view class="sub-btn sub-del" catchtap="unsubscribe" data-id="{{item.id}}"><view class="ico ico-md ico-trash-g"></view></view>
+          </view>
+        </view>
+      </view>
+
+      <!-- ── 最近动态 ── -->
+      <view class="feed-section">
+        <view class="subs-head feed-head">
+          <text class="subs-title">最近动态</text>
+        </view>
+
+        <view wx:if="{{mySubscriptions.length === 0}}" class="feed-empty">
+          <text class="feed-empty-txt">订阅记仇本后，这里将展示最新记仇</text>
+        </view>
+
+        <view wx:elif="{{feedItems.length === 0}}" class="feed-empty">
+          <text class="feed-empty-ico">📭</text>
+          <text class="feed-empty-txt">还没有人在记仇哦</text>
+        </view>
+
+        <view wx:else class="feed-list">
+          <view wx:for="{{feedItems}}" wx:key="id" class="feed-card">
+            <view class="feed-publisher-row">
+              <view class="feed-publisher-dot"></view>
+              <text class="feed-publisher-name">{{item.publisherName}}</text>
+              <text class="feed-date">{{item.dateShort}}</text>
+            </view>
+            <view class="feed-body">
+              <view class="feed-mood-row">
+                <text class="feed-mood-ico">{{item.moodIcon}}</text>
+                <text class="feed-target">{{item.target}}</text>
+                <text class="feed-mood-label" style="color: {{item.moodColor}}">{{item.moodLabel}}</text>
+              </view>
+              <text wx:if="{{item.content}}" class="feed-content">{{item.content}}</text>
+            </view>
           </view>
         </view>
       </view>

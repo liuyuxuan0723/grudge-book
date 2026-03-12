@@ -181,6 +181,11 @@ const subscriptionApi = {
     return request('/subscriptions')
   },
 
+  // 获取订阅动态 feed（所有订阅用户的最新记仇）
+  getFeed() {
+    return request('/subscriptions/feed')
+  },
+
   // 添加订阅
   create(subscription) {
     return request('/subscriptions', {

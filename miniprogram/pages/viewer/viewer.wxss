@@ -1,0 +1,65 @@
+@import '../diary/diary.wxss';
+
+/* ── Viewer header（完全独立，不复用 diary header 样式）── */
+.v-header {
+  padding: 40rpx 32rpx 40rpx;
+  background-color: #f5f0e8;
+  position: relative;
+  z-index: 10;
+}
+
+.v-back {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding-top: 14rpx;
+  padding-bottom: 4rpx;
+}
+
+.v-back:active { opacity: 0.5; }
+
+.v-back-arrow {
+  font-size: 32rpx;
+  color: rgba(44, 36, 22, 0.45);
+  line-height: 1;
+}
+
+.v-back-text {
+  font-size: 24rpx;
+  color: rgba(44, 36, 22, 0.45);
+}
+
+.v-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.v-title-left {
+  flex: 1;
+  min-width: 0;
+  margin-right: 24rpx;
+}
+
+.v-title {
+  font-size: 72rpx;
+  font-weight: 900;
+  color: #c0392b;
+  letter-spacing: 4rpx;
+  line-height: 1.1;
+  display: block;
+  text-shadow: 0 2rpx 8rpx rgba(192, 57, 43, 0.15);
+}
+
+.v-subtitle {
+  font-size: 26rpx;
+  color: rgba(44, 36, 22, 0.55);
+  margin-top: 6rpx;
+  display: block;
+}
+
+.v-divider {
+  height: 2rpx;
+  background: rgba(44, 36, 22, 0.1);
+  margin-top: 18rpx;
+}

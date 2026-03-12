@@ -710,10 +710,10 @@ image.card-img {
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding: 8rpx 4rpx 6rpx;
+  padding: 8rpx 4rpx 4rpx;
   border-radius: 16rpx;
   border: 2rpx solid transparent;
-  min-height: 90rpx;
+  min-height: 64rpx;
 }
 
 .cal-empty { pointer-events: none; }

@@ -1619,4 +1619,85 @@ image.card-img {
   display: none;
 }
 
+/* ═══════════════════════════════════
+   Debug
+═══════════════════════════════════ */
+.debug-bar {
+  margin-bottom: 10rpx;
+}
+
+.debug-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 6rpx 18rpx;
+  background: rgba(99, 102, 241, 0.1);
+  border: 1rpx dashed rgba(99, 102, 241, 0.4);
+  border-radius: 999rpx;
+}
+
+.debug-btn:active {
+  opacity: 0.6;
+}
+
+.debug-btn-text {
+  font-size: 20rpx;
+  color: rgba(99, 102, 241, 0.8);
+  font-weight: 600;
+}
+
+/* ═══════════════════════════════════
+   Viewer Mode
+═══════════════════════════════════ */
+.viewer-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  margin-bottom: 12rpx;
+}
+
+.viewer-back:active {
+  opacity: 0.6;
+}
+
+.viewer-back-arrow {
+  font-size: 36rpx;
+  color: rgba(44, 36, 22, 0.5);
+  line-height: 1;
+}
+
+.viewer-back-text {
+  font-size: 24rpx;
+  color: rgba(44, 36, 22, 0.5);
+}
+
+.subscribe-btn {
+  flex-shrink: 0;
+  padding: 18rpx 40rpx;
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  border-radius: 999rpx;
+  box-shadow: 0 6rpx 20rpx rgba(192, 57, 43, 0.35);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  align-self: center;
+}
+
+.subscribe-btn:active {
+  transform: scale(0.94);
+  box-shadow: 0 3rpx 10rpx rgba(192, 57, 43, 0.3);
+}
+
+.subscribe-btn-done {
+  background: linear-gradient(135deg, #27ae60 0%, #219a52 100%);
+  box-shadow: 0 6rpx 20rpx rgba(39, 174, 96, 0.3);
+}
+
+.subscribe-btn-loading {
+  opacity: 0.6;
+}
+
+.subscribe-btn-text {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 1rpx;
+}
 

@@ -1,5 +1,4 @@
-const { grudgeApi, subscriptionApi, settingApi, authApi } = require('../../utils/api.js')
-const { requestAllSubscribeAuth } = require('../../utils/subscribe.js')
+const { subscriptionApi, settingApi, authApi } = require('../../utils/api.js')
 
 const MOODS = [
   { level: 1, label: '吐槽', color: '#3b82f6', icon: '😒' },
@@ -28,7 +27,8 @@ Page({
 
     appName: '记仇本',
     mySubscriptions: [],
-    hasSubscribeAuth: false
+    feedItems: [],
+    feedLoading: false
   },
 
   onLoad() {
@@ -87,26 +87,33 @@ Page({
         await app.login()
       }
 
-      const [appNameData, subsData] = await Promise.all([
+      const [appNameData, subsData, feedData] = await Promise.all([
         settingApi.getAppName(),
-        subscriptionApi.getAll()
+        subscriptionApi.getAll(),
+        subscriptionApi.getFeed()
       ])
 
       const appName = appNameData.appName || '记仇本'
 
       let subscriptions = subsData || []
-      // 只使用从 API 返回的真实数据，不再使用 DEFAULT_SUBS 假数据
       subscriptions = subscriptions.map(s => ({
-        id: s.id, // 这是数据库的数字 ID
+        id: s.id,
         name: s.name,
-        targetId: s.targetId, // 目标用户 ID
-        url: `user/${s.targetId}`, // 用于显示的 URL
+        targetId: s.targetId,
+        url: `user/${s.targetId}`,
         firstChar: s.name.charAt(0)
+      }))
+
+      const feedItems = (feedData || []).map(item => this._enrichGrudge({
+        ...item,
+        id: item.grudgeId,
+        publisherName: item.publisherName
       }))
 
       this.setData({
         appName,
-        mySubscriptions: subscriptions
+        mySubscriptions: subscriptions,
+        feedItems
       })
     } catch (err) {
       console.error('加载数据失败:', err)
@@ -146,24 +153,6 @@ Page({
     }
   },
 
-  // 请求订阅消息授权（必须由用户点击触发）
-  async requestSubscribePermission() {
-    try {
-      const result = await requestAllSubscribeAuth()
-      if (result.newSubscription && result.contentUpdate) {
-        console.log('订阅消息授权成功')
-        this.setData({ hasSubscribeAuth: true })
-        wx.showToast({ title: '授权成功', icon: 'success' })
-      } else {
-        console.log('部分订阅消息授权被拒绝')
-        wx.showToast({ title: '部分授权被拒绝', icon: 'none' })
-      }
-    } catch (error) {
-      console.error('请求订阅消息授权失败:', error)
-      wx.showToast({ title: '授权失败', icon: 'none' })
-    }
-  },
-
   unsubscribe(e) {
     const id = e.currentTarget.dataset.id
     wx.showModal({
@@ -198,48 +187,15 @@ Page({
   visitSubscription(e) {
     const { id, name } = e.currentTarget.dataset
 
-    // 从订阅列表中找到对应的订阅
     const subscription = this.data.mySubscriptions.find(s => s.id === id)
     if (!subscription) {
       wx.showToast({ title: '订阅信息不存在', icon: 'none' })
       return
     }
 
-    const targetUserId = subscription.targetId // 使用 targetId 字段
-
-    wx.showLoading({ title: '加载中...', mask: true })
-
-    // 加载目标用户的记仇记录
-    grudgeApi.getPublic(targetUserId)
-      .then(grudgesData => {
-        // 处理数据
-        const grudges = (grudgesData || []).map(g => {
-          return this._enrichGrudge({
-            id: g.grudgeId,
-            date: g.date,
-            createdAt: g.createdAt,
-            target: g.target,
-            mood: g.mood,
-            content: g.content,
-            imageUrl: g.imageUrl || null,
-            audioPath: g.audioPath || null
-          })
-        })
-
-        // 跳转到日记页面查看订阅内容
-        wx.navigateTo({
-          url: `/pages/diary/diary?viewSubscription=true&subscriptionName=${encodeURIComponent(name)}`
-        })
-
-        wx.showToast({ title: `已进入 ${name}`, icon: 'success' })
-      })
-      .catch(err => {
-        console.error('加载订阅内容失败:', err)
-        wx.showToast({ title: '加载失败', icon: 'none' })
-      })
-      .finally(() => {
-        wx.hideLoading()
-      })
+    wx.navigateTo({
+      url: `/pages/viewer/viewer?ownerId=${subscription.targetId}&ownerName=${encodeURIComponent(name)}`
+    })
   },
 
   onShareAppMessage() {

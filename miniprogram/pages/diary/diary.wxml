@@ -7,6 +7,11 @@
   <view class="header" id="appHeader">
     <view class="header-inner">
       <view class="header-left">
+        <view wx:if="{{isDev}}" class="debug-bar">
+          <view class="debug-btn" bindtap="previewViewerMode">
+            <text class="debug-btn-text">👁 预览访客模式</text>
+          </view>
+        </view>
         <view class="title-row">
           <input
             wx:if="{{isEditingName}}"
@@ -44,6 +49,7 @@
         </navigator>
       </view>
     </view>
+
     <view class="header-divider"></view>
   </view>
 
@@ -77,7 +83,6 @@
               <view class="card-overlay-btns">
                 <view wx:if="{{item.audioPath}}" class="ovl-btn" catchtap="playAudio" data-id="{{item.id}}"><view class="ico ico-sm ico-vol-w"></view></view>
                 <view class="ovl-btn" catchtap="editGrudge" data-id="{{item.id}}"><view class="ico ico-sm ico-edit-w"></view></view>
-                <view class="ovl-btn" catchtap="shareGrudge" data-id="{{item.id}}"><view class="ico ico-sm ico-share-w"></view></view>
                 <view class="ovl-btn ovl-del" catchtap="deleteGrudge" data-id="{{item.id}}"><view class="ico ico-sm ico-trash-w"></view></view>
               </view>
             </view>
@@ -87,7 +92,6 @@
               <view class="card-inline-btns">
                 <view wx:if="{{item.audioPath}}" class="inline-btn" catchtap="playAudio" data-id="{{item.id}}"><view class="ico ico-sm ico-vol-g"></view></view>
                 <view class="inline-btn" catchtap="editGrudge" data-id="{{item.id}}"><view class="ico ico-sm ico-edit-g"></view></view>
-                <view class="inline-btn" catchtap="shareGrudge" data-id="{{item.id}}"><view class="ico ico-sm ico-share-g"></view></view>
                 <view class="inline-btn" catchtap="deleteGrudge" data-id="{{item.id}}"><view class="ico ico-sm ico-trash-g"></view></view>
               </view>
             </view>
@@ -114,7 +118,6 @@
               <view class="card-overlay-btns">
                 <view wx:if="{{item.audioPath}}" class="ovl-btn" catchtap="playAudio" data-id="{{item.id}}"><view class="ico ico-sm ico-vol-w"></view></view>
                 <view class="ovl-btn" catchtap="editGrudge" data-id="{{item.id}}"><view class="ico ico-sm ico-edit-w"></view></view>
-                <view class="ovl-btn" catchtap="shareGrudge" data-id="{{item.id}}"><view class="ico ico-sm ico-share-w"></view></view>
                 <view class="ovl-btn ovl-del" catchtap="deleteGrudge" data-id="{{item.id}}"><view class="ico ico-sm ico-trash-w"></view></view>
               </view>
             </view>
@@ -123,7 +126,6 @@
               <view class="card-inline-btns">
                 <view wx:if="{{item.audioPath}}" class="inline-btn" catchtap="playAudio" data-id="{{item.id}}"><view class="ico ico-sm ico-vol-g"></view></view>
                 <view class="inline-btn" catchtap="editGrudge" data-id="{{item.id}}"><view class="ico ico-sm ico-edit-g"></view></view>
-                <view class="inline-btn" catchtap="shareGrudge" data-id="{{item.id}}"><view class="ico ico-sm ico-share-g"></view></view>
                 <view class="inline-btn" catchtap="deleteGrudge" data-id="{{item.id}}"><view class="ico ico-sm ico-trash-g"></view></view>
               </view>
             </view>
@@ -289,14 +291,10 @@
         </view>
       </view>
 
-      <view class="detail-actions">
+      <view wx:if="{{!isViewerMode}}" class="detail-actions">
         <view class="detail-btn detail-btn-edit" catchtap="editGrudge" data-id="{{detailGrudge.id}}">
           <view class="ico ico-sm ico-edit-w"></view>
           <text class="detail-btn-text">编辑</text>
-        </view>
-        <view class="detail-btn detail-btn-share" catchtap="shareGrudge" data-id="{{detailGrudge.id}}">
-          <view class="ico ico-sm ico-share-w"></view>
-          <text class="detail-btn-text">分享</text>
         </view>
         <view class="detail-btn detail-btn-delete" catchtap="deleteGrudge" data-id="{{detailGrudge.id}}">
           <view class="ico ico-sm ico-trash-w"></view>

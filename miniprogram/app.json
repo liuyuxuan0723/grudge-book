@@ -2,7 +2,8 @@
   "pages": [
     "pages/diary/diary",
     "pages/calendar/calendar",
-    "pages/subscriptions/subscriptions"
+    "pages/subscriptions/subscriptions",
+    "pages/viewer/viewer"
   ],
   "window": {
     "navigationBarTextStyle": "black",
