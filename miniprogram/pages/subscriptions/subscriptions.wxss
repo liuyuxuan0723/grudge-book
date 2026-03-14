@@ -1114,6 +1114,10 @@ image.card-img {
 
 .id-sub-modal .submit-btn {
   margin-top: 16rpx;
+  width: 240rpx;
+  margin-left: auto;
+  margin-right: auto;
+  justify-content: center;
 }
 
 .feed-section {
