@@ -24,6 +24,9 @@ Page({
     feedItems: [],
     feedLoading: false,
 
+    subInputId: '',
+    subInputName: '',
+    subModalOpen: false
   },
 
   onLoad() {
@@ -127,6 +130,47 @@ Page({
           duration: 2000
         })
       }
+    } finally {
+      wx.hideLoading()
+    }
+  },
+
+  openSubModal() {
+    this.setData({ subModalOpen: true })
+  },
+
+  closeSubModal() {
+    this.setData({ subModalOpen: false })
+  },
+
+  stopPropagation() {},
+
+  onSubIdInput(e) {
+    this.setData({ subInputId: e.detail.value.trim() })
+  },
+
+  onSubNameInput(e) {
+    this.setData({ subInputName: e.detail.value.trim() })
+  },
+
+  async doSubscribeById() {
+    const { subInputId, subInputName, mySubscriptions } = this.data
+    if (!subInputId) return
+
+    if (mySubscriptions.some(s => s.targetId === subInputId)) {
+      wx.showToast({ title: '已经订阅过了', icon: 'none' })
+      return
+    }
+
+    const name = subInputName || '记仇本'
+    wx.showLoading({ title: '订阅中...', mask: true })
+    try {
+      await subscriptionApi.create({ targetId: subInputId, name })
+      this.setData({ subInputId: '', subInputName: '', subModalOpen: false })
+      wx.showToast({ title: '订阅成功', icon: 'success' })
+      this.loadData()
+    } catch (err) {
+      wx.showToast({ title: err.message || '订阅失败', icon: 'none' })
     } finally {
       wx.hideLoading()
     }

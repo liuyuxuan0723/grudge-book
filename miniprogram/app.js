@@ -22,7 +22,6 @@ App({
     }
   },
 
-  // login() 保持兼容，供页面调用
   async login() {
     if (!this.globalData.openId) {
       await this.initCloudUser()

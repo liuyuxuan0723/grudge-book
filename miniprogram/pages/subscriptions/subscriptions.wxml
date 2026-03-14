@@ -9,8 +9,11 @@
       <view class="header-left">
         <view class="title-row">
           <text class="app-title">{{appName}}</text>
+          <view class="add-sub-btn" bindtap="openSubModal">
+            <text class="add-sub-btn-text">➕ 订阅</text>
+          </view>
         </view>
-        <text class="app-subtitle">订阅</text>
+        <text class="app-subtitle">看看别人在气啥！</text>
       </view>
 
       <view class="header-nav">
@@ -60,7 +63,7 @@
       <view wx:if="{{mySubscriptions.length === 0}}" class="subs-empty">
         <text class="subs-empty-ico">🔕</text>
         <text class="subs-empty-txt">还没有订阅任何记仇本</text>
-        <text class="subs-empty-hint">只有通过好友分享的链接才能订阅哦</text>
+        <text class="subs-empty-hint">在下方输入好友的 ID 即可订阅</text>
       </view>
 
       <view wx:else class="subs-list">
@@ -75,6 +78,39 @@
           <view class="sub-btns">
             <view class="sub-btn" catchtap="visitSubscription" data-id="{{item.id}}" data-name="{{item.name}}"><view class="ico ico-md ico-send-g"></view></view>
             <view class="sub-btn sub-del" catchtap="unsubscribe" data-id="{{item.id}}"><view class="ico ico-md ico-trash-g"></view></view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 订阅弹窗 -->
+      <view wx:if="{{subModalOpen}}" class="modal-mask" bindtap="closeSubModal">
+        <view class="modal-sheet id-sub-modal" catchtap="stopPropagation">
+          <view class="modal-header">
+            <text class="modal-title">通过 ID 订阅</text>
+            <view class="modal-close" bindtap="closeSubModal"><view class="ico ico-md ico-close-g"></view></view>
+          </view>
+          <view class="form-field">
+            <text class="field-label">对方的 ID</text>
+            <input
+              class="field-input"
+              value="{{subInputId}}"
+              bindinput="onSubIdInput"
+              placeholder="粘贴好友发给你的 ID"
+              placeholder-style="color: rgba(44,36,22,0.3)"
+            />
+          </view>
+          <view class="form-field">
+            <text class="field-label">给 ta 起个名字（可选）</text>
+            <input
+              class="field-input"
+              value="{{subInputName}}"
+              bindinput="onSubNameInput"
+              placeholder="如：小熊"
+              placeholder-style="color: rgba(44,36,22,0.3)"
+            />
+          </view>
+          <view class="submit-btn {{subInputId ? '' : 'submit-off'}}" catchtap="doSubscribeById">
+            <text class="submit-text">订阅</text>
           </view>
         </view>
       </view>

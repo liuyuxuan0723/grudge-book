@@ -398,6 +398,21 @@ Page({
 
   stopPropagation() {},
 
+  copyMyId() {
+    const app = getApp()
+    const openId = app.globalData.openId
+    if (!openId) {
+      wx.showToast({ title: '初始化中，请稍后', icon: 'none' })
+      return
+    }
+    wx.setClipboardData({
+      data: openId,
+      success: () => {
+        wx.showToast({ title: '已复制，发给好友吧', icon: 'success' })
+      }
+    })
+  },
+
   previewViewerMode() {
     const ownerId = envConfig.debugOwnerId || 'debug_test_user'
     const ownerName = encodeURIComponent(envConfig.debugOwnerName || '测试记仇本')

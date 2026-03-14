@@ -24,8 +24,8 @@
             maxlength="12"
           />
           <text wx:else class="app-title" bindtap="startEditName">{{appName}}</text>
-          <view class="sub-badge">
-            <text class="sub-badge-text">🔔 {{subscriberCount}} 人关注</text>
+          <view class="copy-id-btn" bindtap="copyMyId">
+            <text class="copy-id-text">🔗 复制 ID</text>
           </view>
         </view>
         <text class="app-subtitle">气死我了！</text>

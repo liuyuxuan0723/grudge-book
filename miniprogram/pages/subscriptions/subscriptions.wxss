@@ -70,6 +70,29 @@
   flex-wrap: nowrap;
 }
 
+.add-sub-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 6rpx 14rpx;
+  background: rgba(192, 57, 43, 0.08);
+  border-radius: 999rpx;
+  border: 1rpx solid rgba(192, 57, 43, 0.15);
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.add-sub-btn:active {
+  background: rgba(192, 57, 43, 0.16);
+  transform: scale(0.95);
+}
+
+.add-sub-btn-text {
+  font-size: 18rpx;
+  font-weight: 600;
+  color: #c0392b;
+  letter-spacing: 0.5rpx;
+}
+
 .app-title {
   font-size: 72rpx;
   font-weight: 900;
@@ -1047,6 +1070,52 @@ image.card-img {
 /* ═══════════════════════════════════
    Feed Section
 ═══════════════════════════════════ */
+.id-sub-section {
+  margin-top: 48rpx;
+}
+
+.id-sub-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  height: 88rpx;
+  background: #ffffff;
+  border-radius: 28rpx;
+  border: 2rpx dashed rgba(44, 36, 22, 0.12);
+  box-shadow: 0 2rpx 10rpx rgba(44, 36, 22, 0.04);
+  transition: all 0.2s;
+}
+
+.id-sub-trigger:active {
+  background: rgba(192, 57, 43, 0.06);
+  border-color: rgba(192, 57, 43, 0.2);
+  transform: scale(0.98);
+}
+
+.id-sub-trigger-ico {
+  font-size: 32rpx;
+  color: rgba(44, 36, 22, 0.4);
+}
+
+.id-sub-trigger-text {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: rgba(44, 36, 22, 0.6);
+}
+
+.id-sub-modal .modal-title {
+  font-size: 40rpx;
+}
+
+.id-sub-modal .form-field {
+  margin-bottom: 32rpx;
+}
+
+.id-sub-modal .submit-btn {
+  margin-top: 16rpx;
+}
+
 .feed-section {
   margin-top: 48rpx;
 }

@@ -10,7 +10,7 @@
         <view class="title-row">
           <text class="app-title">{{appName}}</text>
         </view>
-        <text class="app-subtitle">日历</text>
+        <text class="app-subtitle">谁最气人！</text>
       </view>
 
       <view class="header-nav">
