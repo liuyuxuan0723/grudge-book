@@ -1732,4 +1732,129 @@ image.card-img {
   display: none;
 }
 
+/* ═══ 站内通知 ═══ */
 
+.notif-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fffbf0;
+  border: 1rpx solid #e8dfc8;
+  border-radius: 16rpx;
+  padding: 22rpx 28rpx;
+  margin: 24rpx 24rpx 0;
+}
+
+.notif-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.notif-bar-ico {
+  font-size: 34rpx;
+}
+
+.notif-bar-label {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #4a3728;
+}
+
+.notif-badge {
+  background: #c0392b;
+  color: #fff;
+  font-size: 20rpx;
+  font-weight: 700;
+  border-radius: 20rpx;
+  padding: 2rpx 12rpx;
+  min-width: 36rpx;
+  text-align: center;
+}
+
+.notif-bar-arrow {
+  font-size: 22rpx;
+  color: #8b7355;
+}
+
+.notif-list {
+  margin: 0 24rpx 16rpx;
+  border: 1rpx solid #e8dfc8;
+  border-top: none;
+  border-radius: 0 0 16rpx 16rpx;
+  overflow: hidden;
+  background: #fff;
+}
+
+.notif-empty {
+  padding: 32rpx;
+  text-align: center;
+}
+
+.notif-empty-txt {
+  font-size: 26rpx;
+  color: #aaa;
+}
+
+.notif-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 20rpx 24rpx;
+  border-bottom: 1rpx solid #f0ebe0;
+}
+
+.notif-item:last-child {
+  border-bottom: none;
+}
+
+.notif-unread {
+  background: #fffdf5;
+}
+
+.notif-read {
+  background: #fff;
+  opacity: 0.7;
+}
+
+.notif-dot-wrap {
+  width: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 8rpx;
+  flex-shrink: 0;
+}
+
+.notif-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #c0392b;
+}
+
+.notif-body {
+  flex: 1;
+  margin: 0 16rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.notif-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #4a3728;
+}
+
+.notif-content {
+  font-size: 24rpx;
+  color: #7a6a5a;
+  line-height: 1.5;
+}
+
+.notif-time {
+  font-size: 22rpx;
+  color: #bbb;
+  flex-shrink: 0;
+  padding-top: 4rpx;
+}

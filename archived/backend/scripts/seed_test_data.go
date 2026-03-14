@@ -15,22 +15,19 @@ import (
 // 测试用户数据
 var testUsers = []models.User{
 	{
-		OpenID:     "test_user_laowang",
-		SessionKey: "test_session_1",
-		Nickname:   "隔壁老王",
-		AvatarURL:  "",
+		OpenID:    "test_user_laowang",
+		Nickname:  "隔壁老王",
+		AvatarURL: "",
 	},
 	{
-		OpenID:     "test_user_cat",
-		SessionKey: "test_session_2",
-		Nickname:   "猫主子",
-		AvatarURL:  "",
+		OpenID:    "test_user_cat",
+		Nickname:  "猫主子",
+		AvatarURL: "",
 	},
 	{
-		OpenID:     "test_user_worker",
-		SessionKey: "test_session_3",
-		Nickname:   "打工人",
-		AvatarURL:  "",
+		OpenID:    "test_user_worker",
+		Nickname:  "打工人",
+		AvatarURL: "",
 	},
 }
 

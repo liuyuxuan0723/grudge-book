@@ -8,12 +8,6 @@ const MOODS = [
   { level: 5, label: '记一辈子', color: '#7f1d1d', icon: '💀' }
 ]
 
-const DEFAULT_SUBS = [
-  { id: 'sub1', name: '隔壁老王的记仇本', url: 'https://example.com/laowang' },
-  { id: 'sub2', name: '猫主子的复仇录', url: 'https://example.com/cat' },
-  { id: 'sub3', name: '打工人的怨念集', url: 'https://example.com/worker' }
-]
-
 function dateShort(iso) {
   const d = new Date(iso)
   const pad = n => n < 10 ? '0' + n : String(n)
@@ -28,7 +22,8 @@ Page({
     appName: '记仇本',
     mySubscriptions: [],
     feedItems: [],
-    feedLoading: false
+    feedLoading: false,
+
   },
 
   onLoad() {
@@ -62,21 +57,6 @@ Page({
     this._loadFromAPI()
   },
 
-  _loadLocalData() {
-    const appName = wx.getStorageSync('appName') || '记仇本'
-    let subs = wx.getStorageSync('subscriptions')
-    if (!subs) {
-      subs = DEFAULT_SUBS
-      wx.setStorageSync('subscriptions', subs)
-    }
-    const enrichedSubs = subs.map(s => ({ ...s, firstChar: s.name.charAt(0) }))
-
-    this.setData({
-      appName,
-      mySubscriptions: enrichedSubs
-    })
-  },
-
   async _loadFromAPI() {
     wx.showLoading({ title: '加载中...', mask: true })
 
@@ -97,7 +77,7 @@ Page({
 
       let subscriptions = subsData || []
       subscriptions = subscriptions.map(s => ({
-        id: s.id,
+        id: s._id,
         name: s.name,
         targetId: s.targetId,
         url: `user/${s.targetId}`,
@@ -142,11 +122,10 @@ Page({
         })
       } else {
         wx.showToast({
-          title: '加载失败，使用本地数据',
+          title: '加载失败，请稍后重试',
           icon: 'none',
           duration: 2000
         })
-        this._loadLocalData()
       }
     } finally {
       wx.hideLoading()

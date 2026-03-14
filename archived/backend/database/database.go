@@ -22,5 +22,6 @@ func Init(dbPath string) error {
 		&models.Grudge{},
 		&models.Subscription{},
 		&models.AppSetting{},
+		&models.Notification{},
 	)
 }

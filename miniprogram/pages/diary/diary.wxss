@@ -1260,6 +1260,10 @@ image.card-img {
 /* ═══════════════════════════════════
    Detail Modal - Modern Redesign
 ═══════════════════════════════════ */
+.modal-mask--center {
+  align-items: center;
+}
+
 .detail-modal {
   background: #ffffff;
   width: 92%;
@@ -1273,17 +1277,17 @@ image.card-img {
     0 24rpx 80rpx rgba(44, 36, 22, 0.18),
     0 8rpx 32rpx rgba(44, 36, 22, 0.12),
     0 0 0 1rpx rgba(44, 36, 22, 0.04);
-  animation: modalSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: detailPopIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@keyframes modalSlideUp {
+@keyframes detailPopIn {
   from {
     opacity: 0;
-    transform: translateY(40rpx) scale(0.96);
+    transform: scale(0.92);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: scale(1);
   }
 }
 

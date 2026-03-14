@@ -1,11 +1,10 @@
 package controllers
 
 import (
-	"grudge-book/config"
+	"fmt"
 	"grudge-book/database"
 	"grudge-book/middleware"
 	"grudge-book/models"
-	"grudge-book/utils"
 	"log"
 	"net/http"
 	"strconv"
@@ -28,7 +27,7 @@ func GetSubscriptions(c *gin.Context) {
 }
 
 // CreateSubscription 添加订阅
-func CreateSubscription(c *gin.Context, cfg *config.Config) {
+func CreateSubscription(c *gin.Context) {
 	userID := middleware.GetUserID(c)
 
 	var req models.CreateSubscriptionRequest
@@ -64,9 +63,8 @@ func CreateSubscription(c *gin.Context, cfg *config.Config) {
 		return
 	}
 
-	// 发送订阅通知给目标用户（异步，不影响接口响应）
+	// 异步写站内通知给被订阅用户
 	go func() {
-		// 获取当前用户信息
 		var currentUser models.User
 		if err := database.DB.Where("open_id = ?", userID).First(&currentUser).Error; err != nil {
 			log.Printf("Failed to get current user for notification: %v", err)
@@ -75,20 +73,17 @@ func CreateSubscription(c *gin.Context, cfg *config.Config) {
 
 		subscriberName := currentUser.Nickname
 		if subscriberName == "" {
-			subscriberName = "匿名用户"
+			subscriberName = "有人"
 		}
 
-		// 发送通知
-		if err := utils.SendNewSubscriptionNotice(
-			cfg.WeChatAppID,
-			cfg.WeChatAppSecret,
-			cfg.WeChatTmplNewSub,
-			req.TargetID, // 发送给被订阅的用户
-			subscriberName,
-		); err != nil {
-			log.Printf("Failed to send subscription notice: %v", err)
-		} else {
-			log.Printf("Subscription notice sent to %s", req.TargetID)
+		notification := models.Notification{
+			UserID:  req.TargetID,
+			Type:    "new_subscription",
+			Title:   "新订阅通知",
+			Content: fmt.Sprintf("%s 订阅了你的记仇本", subscriberName),
+		}
+		if err := database.DB.Create(&notification).Error; err != nil {
+			log.Printf("Failed to create notification: %v", err)
 		}
 	}()
 

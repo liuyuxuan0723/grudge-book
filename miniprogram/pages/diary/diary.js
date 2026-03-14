@@ -299,10 +299,15 @@ Page({
       sourceType: ['album', 'camera'],
       success: res => {
         const tmp = res.tempFiles[0].tempFilePath
-        wx.saveFile({
-          tempFilePath: tmp,
-          success: r => this.setData({ formImage: r.savedFilePath }),
-          fail: () => this.setData({ formImage: tmp })
+        const ext = tmp.split('.').pop() || 'jpg'
+        const cloudPath = `images/${Date.now()}_${Math.random().toString(36).slice(2)}.${ext}`
+        wx.showLoading({ title: '上传中...', mask: true })
+        wx.cloud.uploadFile({
+          cloudPath,
+          filePath: tmp,
+          success: r => this.setData({ formImage: r.fileID }),
+          fail: () => this.setData({ formImage: tmp }),
+          complete: () => wx.hideLoading()
         })
       }
     })
@@ -338,15 +343,19 @@ Page({
     if (!recorderManager) {
       recorderManager = wx.getRecorderManager()
       recorderManager.onStop(res => {
-        wx.saveFile({
-          tempFilePath: res.tempFilePath,
+        const cloudPath = `audios/${Date.now()}_${Math.random().toString(36).slice(2)}.mp3`
+        wx.showLoading({ title: '上传录音...', mask: true })
+        wx.cloud.uploadFile({
+          cloudPath,
+          filePath: res.tempFilePath,
           success: r => {
-            this.setData({ formAudio: r.savedFilePath, isRecording: false })
+            this.setData({ formAudio: r.fileID, isRecording: false })
             wx.showToast({ title: '录音完成', icon: 'success' })
           },
           fail: () => {
             this.setData({ formAudio: res.tempFilePath, isRecording: false })
-          }
+          },
+          complete: () => wx.hideLoading()
         })
       })
       recorderManager.onError(() => {

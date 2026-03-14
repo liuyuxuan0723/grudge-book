@@ -286,20 +286,6 @@ Page({
     }
   },
 
-  editGrudge(e) {
-    const id = e.currentTarget.dataset.id
-    wx.navigateTo({
-      url: `/pages/diary/diary?editId=${id}`
-    })
-  },
-
-  shareGrudge(e) {
-    const id = e.currentTarget.dataset.id
-    const g = this.data.grudges.find(x => x.id === id)
-    if (!g) return
-    wx.showToast({ title: '请使用右上角菜单分享', icon: 'none', duration: 2000 })
-  },
-
   onShareAppMessage() {
     return {
       title: `${this.data.appName} - 来看看我记了什么仇！`,

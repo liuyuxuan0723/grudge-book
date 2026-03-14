@@ -31,10 +31,6 @@ func SetupRouter(cfg *config.Config) *gin.Engine {
 		authorized := v1.Group("")
 		authorized.Use(middleware.AuthMiddleware(cfg.JWTSecret))
 		{
-			// 用户相关
-			authorized.GET("/user/info", controllers.GetUserInfo)
-			authorized.PUT("/user/info", controllers.UpdateUserInfo)
-
 			// 记仇记录相关
 			grudges := authorized.Group("/grudges")
 			{
@@ -51,9 +47,7 @@ func SetupRouter(cfg *config.Config) *gin.Engine {
 			{
 				subscriptions.GET("", controllers.GetSubscriptions)          // 获取订阅列表
 				subscriptions.GET("/feed", controllers.GetSubscriptionFeed)  // 订阅动态 feed
-				subscriptions.POST("", func(c *gin.Context) {                // 添加订阅
-					controllers.CreateSubscription(c, cfg)
-				})
+				subscriptions.POST("", controllers.CreateSubscription)       // 添加订阅
 				subscriptions.DELETE("/:id", controllers.DeleteSubscription) // 取消订阅
 			}
 

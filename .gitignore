@@ -9,3 +9,5 @@ backend/*.db-wal
 # Go 编译产物
 backend/grudge-book
 backend/*.exe
+
+testdata

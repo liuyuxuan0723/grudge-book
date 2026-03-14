@@ -240,7 +240,7 @@
   <!-- ═══════════════════════════════════════
        DETAIL MODAL
   ═══════════════════════════════════════ -->
-  <view wx:if="{{isDetailOpen}}" class="modal-mask" bindtap="closeDetail">
+  <view wx:if="{{isDetailOpen}}" class="modal-mask modal-mask--center" bindtap="closeDetail">
     <view class="detail-modal" catchtap="stopPropagation">
 
       <view class="detail-header">

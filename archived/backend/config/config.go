@@ -8,9 +8,8 @@ type Config struct {
 	DBPath                  string
 	JWTSecret               string
 	CORSOrigins             string
-	WeChatAppID             string
-	WeChatAppSecret         string
-	WeChatTmplNewSub string
+	WeChatAppID     string
+	WeChatAppSecret string
 }
 
 func Load() *Config {
@@ -20,9 +19,8 @@ func Load() *Config {
 		DBPath:                  getEnv("DB_PATH", "./grudge_book.db"),
 		JWTSecret:               getEnv("JWT_SECRET", "default-secret-key"),
 		CORSOrigins:             getEnv("CORS_ORIGINS", "*"),
-		WeChatAppID:             getEnv("WECHAT_APP_ID", ""),
-		WeChatAppSecret:         getEnv("WECHAT_APP_SECRET", ""),
-		WeChatTmplNewSub: getEnv("WECHAT_TMPL_NEW_SUBSCRIPTION", ""),
+		WeChatAppID:     getEnv("WECHAT_APP_ID", ""),
+		WeChatAppSecret: getEnv("WECHAT_APP_SECRET", ""),
 	}
 }
 

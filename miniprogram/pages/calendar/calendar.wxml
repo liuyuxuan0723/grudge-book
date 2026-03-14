@@ -179,8 +179,6 @@
               <view class="dcard-right">
                 <view class="dcard-btns">
                   <view class="dcard-btn" catchtap="playAudio" data-id="{{item.id}}"><view class="ico ico-sm ico-vol-g"></view></view>
-                  <view class="dcard-btn" catchtap="editGrudge" data-id="{{item.id}}"><view class="ico ico-sm ico-edit-g"></view></view>
-                  <view class="dcard-btn" catchtap="shareGrudge" data-id="{{item.id}}"><view class="ico ico-sm ico-share-g"></view></view>
                 </view>
                 <text class="dcard-time">发生时间: {{item.dateDisplay}}</text>
                 <text class="dcard-time">记录时间: {{item.createdAtDisplay}}</text>
