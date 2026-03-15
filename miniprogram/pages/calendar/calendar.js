@@ -1,10 +1,10 @@
 const { grudgeApi, settingApi, authApi } = require('../../utils/api.js')
 
 const MOODS = [
-  { level: 1, label: '吐槽', color: '#3b82f6', icon: '😒' },
-  { level: 2, label: '不爽', color: '#6366f1', icon: '💢' },
-  { level: 3, label: '生气', color: '#f97316', icon: '😠' },
-  { level: 4, label: '超级气', color: '#ef4444', icon: '😡' },
+  { level: 1, label: '不爽', color: '#6366f1', icon: '💢' },
+  { level: 2, label: '生气', color: '#f97316', icon: '😠' },
+  { level: 3, label: '超级气', color: '#ef4444', icon: '😡' },
+  { level: 4, label: '伤心', color: '#60a5fa', icon: '😭' },
   { level: 5, label: '记一辈子', color: '#7f1d1d', icon: '💀' }
 ]
 
